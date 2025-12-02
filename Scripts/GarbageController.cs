@@ -1,11 +1,13 @@
 using UnityEngine;
-using System.Collections;
-using System.Collections.Generic;
 
 public class GarbageController : MonoBehaviour
 {
-    void OnTriggerEnter2D(Collider2D collision)
+    private void OnTriggerEnter2D(Collider2D collision)
     {
+        // No destruyas al jugador
+        if (collision.CompareTag("Player"))
+            return;
+
         Destroy(collision.gameObject);
     }
 }
